@@ -11,6 +11,11 @@ function Login() {
   async function login(e) {
     e.preventDefault();
 
+    if (!email || !password) {
+      toast.error("Input email and password");
+      return;
+    }
+
     const loading = toast.loading("Logging in...");
 
     try {
@@ -27,7 +32,6 @@ function Login() {
       console.log(response.data);
       console.log(response.status);
       if (response.status === 200) {
-        navigate("/todo");
 
         const user = {
           name: response.data.user.name,
@@ -37,6 +41,8 @@ function Login() {
           localStorage.setItem("userDetails", JSON.stringify(user));
 
         console.log(user);
+
+         navigate("/todo");
       }
     } catch (error) {
       toast.dismiss(loading);

@@ -14,6 +14,11 @@ function Register () {
     async function signUp(e) {
     e.preventDefault();
 
+    if (!name || !email || !password) {
+          toast.error("Please fill in all fields");
+          return;
+        }
+
     const loading = toast.loading("Creating account...");
 
     try {
