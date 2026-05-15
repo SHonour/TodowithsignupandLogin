@@ -15,6 +15,7 @@ function Register () {
     e.preventDefault();
 
     if (!name || !email || !password) {
+          toast.dismiss();
           toast.error("Please fill in all fields");
           return;
         }

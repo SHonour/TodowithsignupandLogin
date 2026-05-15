@@ -12,6 +12,7 @@ function Login() {
     e.preventDefault();
 
     if (!email || !password) {
+      toast.dismiss();
       toast.error("Input email and password");
       return;
     }
